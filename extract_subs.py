@@ -15,7 +15,7 @@ def detect_language(url):
         info = ydl.extract_info(url, download=False)
     lang = info.get("language")
     if lang:
-        return lang
+        return lang.split("-")[0]
     auto_captions = info.get("automatic_captions") or {}
     if auto_captions:
         return next(iter(auto_captions))
